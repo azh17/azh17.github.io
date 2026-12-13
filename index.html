@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Harb portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio website for an electrical and computer engineering student, covering control, power and embedded systems. It has a navigation bar, an animated gantry crane drawing on a deep blue first screen, illustrated project cards, a measure-model-design-deploy process strip, coursework and skills. Similar to a student resume or personal portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#121826,#e9ecf4);--mute:light-dark(#4a5368,#a7afc2);--deep:#14213d;--deep2:#1c2c52;--acc:#ff6f59;--cy:#8ecae6;--line:light-dark(#dde2ec,#2a3147);--card:light-dark(#f3f5f9,#161c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+.lead{color:var(--mute);max-width:40em;margin:12px 0 30px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(6px);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+nav .me{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:19px;text-decoration:none}
+nav .me i{font-style:normal;color:var(--acc)}
+nav .nl{display:flex;gap:4px;overflow-x:auto}
+nav .nl a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;color:#d5dcef}
+nav .nl a:hover,nav .nl a.on{background:var(--deep2);color:#fff}
+@media(max-width:560px){nav .nl a.x{display:none}}
+</style>
+<nav>
+ <div class="wrap">
+  <a class="me" href="#top">Ali Harb<i>.</i></a>
+  <div class="nl"><a href="#focus">Focus</a><a href="#projects">Projects</a><a class="x" href="#skills">Skills</a><a href="#contact">Contact</a></div>
+ </div>
+</nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-top:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero .kick{color:var(--cy);font-weight:600;margin:0 0 10px}
+.hero h1{font-size:clamp(44px,6.5vw,72px)}
+.hero p.role{font-size:18px;color:#d5dcef;margin:16px 0 22px;max-width:32em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tags a{border:1.5px solid var(--cy);color:#fff;padding:6px 13px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.tags a:hover{background:var(--cy);color:var(--deep)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}
+.btn.alt{background:transparent;border:1.5px solid #fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;padding-top:22px;border-top:1px solid #2f3f66}
+.stats b{display:block;font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-size:30px;line-height:1;color:#fff}
+.stats span{color:#a9b8d8;font-size:14px}
+svg.gantry{width:100%;height:auto;display:block}
+.sim{display:flex;flex-direction:column;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;color:#c8d1e6;font-size:14px}
+.tog{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1.5px solid var(--cy);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.tog i{width:38px;height:22px;border-radius:11px;background:#3d4f78;position:relative;transition:background .2s}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog[aria-pressed=true] i{background:var(--acc)}.tog[aria-pressed=true] i::after{transform:translateX(16px)}
+.ctl .hint{flex:1 1 220px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg.gantry{max-width:560px}}
+</style>
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="kick">Electrical and Computer Engineering · AUB</p>
+   <h1>Ali Harb</h1>
+   <p class="role">I take a real system, model it from measurements, design a controller for it, and keep working until it behaves on the actual hardware, not just in simulation.</p>
+   <div class="tags"><a href="#focus">Control systems</a><a href="#focus">Power systems</a><a href="#focus">Embedded systems</a></div>
+   <div class="links">
+    <a class="btn" href="#projects">See my projects</a>
+    <a class="btn alt" href="https://www.linkedin.com/in/ali-harb-332a23381">LinkedIn</a>
+   </div>
+   <div class="stats">
+    <div><b>3.93</b><span>GPA out of 4.00</span></div>
+    <div><b>16</b><span>Major EECE courses</span></div>
+    <div><b>2028</b><span>B.E. expected</span></div>
+   </div>
+  </div>
+  <div class="sim"><svg class="gantry" viewBox="0 0 520 380" role="img" aria-label="Animated drawing of a gantry cart moving along a rail while its hanging load swings, with a feedback loop sketched underneath">
+   <defs>
+    <linearGradient id="rail" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9bbdc"/><stop offset="1" stop-color="#5c6f96"/></linearGradient>
+    <linearGradient id="cart" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a77"/><stop offset="1" stop-color="#e0533e"/></linearGradient>
+    <linearGradient id="load" x1="0" x2="1"><stop offset="0" stop-color="#cdeaf6"/><stop offset="1" stop-color="#6fb3d4"/></linearGradient>
+    <linearGradient id="glow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a3f72"/><stop offset="1" stop-color="#14213d" stop-opacity="0"/></linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ecae6"/></marker>
+   </defs>
+   <rect x="0" y="0" width="520" height="300" fill="url(#glow)" rx="14"/>
+   <g opacity=".16" stroke="#8ecae6" stroke-width="1"><path d="M0 60H520M0 120H520M0 180H520M0 240H520M65 0V300M130 0V300M195 0V300M260 0V300M325 0V300M390 0V300M455 0V300"/></g>
+   <ellipse cx="260" cy="292" rx="230" ry="8" fill="#0a1328" opacity=".6"/>
+   <rect x="40" y="70" width="18" height="220" rx="3" fill="#3d4f78"/><rect x="40" y="70" width="5" height="220" fill="#5a6d98"/>
+   <rect x="462" y="70" width="18" height="220" rx="3" fill="#3d4f78"/><rect x="462" y="70" width="5" height="220" fill="#5a6d98"/>
+   <rect x="28" y="58" width="464" height="20" rx="4" fill="url(#rail)"/>
+   <rect x="28" y="74" width="464" height="4" fill="#3d4f78"/>
+   <rect x="28" y="286" width="464" height="10" rx="3" fill="#2a3a60"/>
+   <g id="tgt"><path d="M245 30h16l-8 12z" fill="#ff6f59"/><path d="M253 42V58" stroke="#ff6f59" stroke-width="2" stroke-dasharray="3 3"/><text x="253" y="24" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" font-weight="700" fill="#ff6f59">target</text></g>
+   <text id="rd" x="30" y="311" text-anchor="start" xml:space="preserve" font-size="12" font-family="Inter,sans-serif" font-weight="600" fill="#cfd8ea"></text>
+   <g id="trolley">
+    <rect x="205" y="78" width="96" height="40" rx="6" fill="url(#cart)"/>
+    <rect x="205" y="110" width="96" height="8" rx="3" fill="#b8402f"/>
+    <circle cx="225" cy="70" r="9" fill="#14213d" stroke="#cfd8ea" stroke-width="3"/>
+    <circle cx="281" cy="70" r="9" fill="#14213d" stroke="#cfd8ea" stroke-width="3"/>
+    <text x="253" y="102" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#fff" font-weight="700">cart  x(t)</text>
+   </g>
+   <g id="pend">
+    <line x1="253" y1="118" x2="253" y2="232" stroke="#e8eefb" stroke-width="3"/>
+    <circle cx="253" cy="118" r="5" fill="#e8eefb"/>
+    <rect x="223" y="232" width="60" height="42" rx="6" fill="url(#load)"/>
+    <rect x="223" y="264" width="60" height="10" rx="3" fill="#4b8fb1"/>
+    <text x="253" y="257" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" fill="#14213d" font-weight="700">load  θ(t)</text>
+   </g>
+   <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
+    <rect x="30" y="318" width="96" height="34" rx="6" fill="#1c2c52" stroke="#8ecae6"/>
+    <text x="78" y="339" text-anchor="middle" fill="#fff">target</text>
+    <path d="M126 335H170" stroke="#8ecae6" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="172" y="318" width="110" height="34" rx="6" fill="#ff6f59"/>
+    <text x="227" y="339" text-anchor="middle" fill="#fff">controller</text>
+    <path d="M282 335H326" stroke="#8ecae6" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="328" y="318" width="96" height="34" rx="6" fill="#1c2c52" stroke="#8ecae6"/>
+    <text x="376" y="339" text-anchor="middle" fill="#fff">motor + cart</text>
+    <path d="M424 335H480V372H227V354" fill="none" stroke="#8ecae6" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+    <text x="470" y="366" text-anchor="end" fill="#a9b8d8" font-weight="400">measured x, θ</text>
+   </g>
+  </svg>
+  <div class="ctl"><button class="tog" id="tog" type="button" aria-pressed="true"><i></i><span id="togl">Anti-sway control on</span></button><span class="hint" id="hint">Live simulation of the cart and swinging load. Switch anti-sway off to see the difference.</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.area{background:var(--card);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.area svg{width:100%;height:110px;margin-bottom:16px;border-radius:10px;background:var(--deep)}
+.area h3{font-size:23px;margin-bottom:8px}
+.area p{color:var(--mute);margin:0 0 14px}
+.area .n{font-weight:700;font-size:14px;margin-bottom:6px}
+.area ul{margin:0;padding:0;list-style:none}
+.area li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.area li span{color:var(--acc);font-weight:600;flex:none}
+@media(max-width:900px){.areas{grid-template-columns:1fr}}
+</style>
+<section class="band" id="focus">
+ <div class="wrap">
+  <h2>Three fields I work across</h2>
+  <p class="lead">They share one habit: start from how the real system behaves, then design for it.</p>
+  <div class="areas" id="areas"></div>
+ </div>
+</section>
+
+<style>
+.how{background:var(--deep);color:#fff}
+.how .lead{color:#c8d1e6}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:22px 22px 22px 0;border-top:3px solid #2f3f66;position:relative}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+.step h3{font-size:21px;margin:10px 0 8px}
+.step p{margin:0;color:#c8d1e6;font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:10px}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="how">
+ <div class="wrap">
+  <h2>How I work, using the gantry as the example</h2>
+  <p class="lead">The same four steps carry over to a motor drive, a power converter or an embedded controller.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:22px}
+.feat .art{background:var(--deep);display:flex;align-items:center;justify-content:center;padding:20px}
+.feat .art svg{width:100%;max-width:420px;height:auto}
+.feat .txt{padding:28px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pc{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.pc:hover,.feat:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,33,61,.14)}.feat{transition:transform .2s,box-shadow .2s}
+.pc svg{width:100%;height:120px;display:block;background:var(--deep)}
+.pc .txt{padding:22px}
+.pj h3{font-size:22px}
+.pj .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.pj .meta span{font-size:13px;font-weight:700;padding:3px 9px;border-radius:5px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:light-dark(#b13a28,#ff9a88)}
+.pj ul{margin:0;padding-left:18px}
+.pj li{margin-bottom:6px}
+.alt-band{background:var(--card)}
+@media(max-width:820px){.feat,.pgrid{grid-template-columns:1fr}.feat .art{display:none}}
+</style>
+<section class="band alt-band" id="projects">
+ <div class="wrap">
+  <h2>Projects and lab work</h2>
+  <p class="lead">Course projects from control, power, digital design and networks.</p>
+  <div id="plist"></div>
+ </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.skills h3{font-size:18px;margin-bottom:12px;padding-bottom:8px;border-bottom:3px solid var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 11px;font-size:14px;font-weight:600}
+@media(max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.skills{grid-template-columns:1fr}}
+</style>
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>Tools and skills</h2>
+  <p class="lead">What I've used in courses and labs at AUB.</p>
+  <div class="skills" id="sk"></div>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#d5dcef}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.foot h2{color:#fff}
+.foot p{margin:6px 0}
+.foot .big{font-size:18px;color:#fff;margin:14px 0 22px}
+.foot dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.foot dt{color:#a9b8d8}.foot dd{margin:0;color:#fff}
+.foot small{display:block;margin-top:40px;color:#7f8db0;grid-column:1/-1}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band foot" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's talk about summer 2027</h2>
+   <p class="big">I'm looking for an internship in control, power or embedded systems, in Lebanon, the Gulf, Canada or Europe.</p>
+   <div class="links"><a class="btn" href="mailto:azh17@mail.aub.edu">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/ali-harb-332a23381">LinkedIn</a></div>
+  </div>
+  <dl>
+   <dt>Email</dt><dd>azh17@mail.aub.edu</dd>
+   <dt>Based in</dt><dd>Beirut, Lebanon</dd>
+   <dt>Languages</dt><dd>Arabic (native), English (professional)</dd>
+   <dt>Activities</dt><dd>ACM Club · ESS Society · GDG (AUB)</dd>
+  </dl>
+  <small>Ali Harb · American University of Beirut</small>
+ </div>
+</footer>
+
+<script>
+{
+const W='#8ecae6',A='#ff6f59',F='#e8eefb',S='font-family="Inter,sans-serif" font-size="11" font-weight="600"';
+const svgArea={
+ control:`<svg viewBox="0 0 300 110" aria-hidden="true"><g ${S}><rect x="14" y="38" width="62" height="30" rx="5" fill="none" stroke="${W}" stroke-width="2"/><text x="45" y="57" text-anchor="middle" fill="${F}">C(s)</text><path d="M76 53H118" stroke="${W}" stroke-width="2"/><rect x="118" y="38" width="62" height="30" rx="5" fill="${A}"/><text x="149" y="57" text-anchor="middle" fill="#fff">G(s)</text><path d="M180 53H210" stroke="${W}" stroke-width="2"/><path d="M196 53V90H45V68" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="4 4"/><path d="M214 78 C 230 20, 246 20, 254 40 S 272 62, 286 50" fill="none" stroke="${A}" stroke-width="2.5"/><path d="M214 50H286" stroke="${F}" stroke-opacity=".35" stroke-dasharray="3 4"/></g></svg>`,
+ power:`<svg viewBox="0 0 300 110" aria-hidden="true"><g ${S}><path d="M12 55 Q 32 15 52 55 T 92 55 T 132 55" fill="none" stroke="${A}" stroke-width="2.5"/><path d="M24 55 Q 44 30 64 55 T 104 55 T 144 55" fill="none" stroke="${W}" stroke-width="2" opacity=".8"/><text x="14" y="22" fill="${A}">v(t)</text><text x="112" y="88" fill="${W}">i(t)</text><g fill="none" stroke="${W}" stroke-width="2.5"><path d="M166 25c12 0 12 12 0 12c12 0 12 12 0 12c12 0 12 12 0 12c12 0 12 12 0 12"/><path d="M206 25c-12 0-12 12 0 12c-12 0-12 12 0 12c-12 0-12 12 0 12c-12 0-12 12 0 12"/></g><path d="M184 20V92M188 20V92" stroke="${F}" stroke-width="2"/><path d="M206 37H232M206 73H232" stroke="${W}" stroke-width="2"/><circle cx="258" cy="55" r="26" fill="none" stroke="${W}" stroke-width="2.5"/><text x="258" y="60" text-anchor="middle" fill="${F}" font-size="14">M</text></g></svg>`,
+ embedded:`<svg viewBox="0 0 300 110" aria-hidden="true"><g ${S}><rect x="110" y="22" width="80" height="66" rx="6" fill="${A}"/><text x="150" y="60" text-anchor="middle" fill="#fff" font-size="13">FPGA</text>${[30,44,58,72].map(y=>`<path d="M96 ${y}H110M190 ${y}H204" stroke="${W}" stroke-width="2.5"/>`).join('')}${[124,140,156,172].map(x=>`<path d="M${x} 8V22M${x} 88V102" stroke="${W}" stroke-width="2.5"/>`).join('')}<path d="M14 40H40V70H66" fill="none" stroke="${F}" stroke-width="2"/><text x="20" y="34" fill="${F}">0</text><text x="48" y="64" fill="${F}">1</text><path d="M224 30h40M224 50h56M224 70h32M224 90h48" stroke="${W}" stroke-width="3" stroke-linecap="round" opacity=".8"/></g></svg>`
+};
+const areas=[
+ {k:'control',t:"Control systems",d:"Modelling a system from measured data and designing feedback controllers that hold up on hardware.",c:[["Control Systems","460"],["Control Systems Lab","460L"],["Signals and Systems","340"],["Analog Signal Processing","290"]]},
+ {k:'power',t:"Power systems",d:"Power networks, transformers and electric machines, from analysis to the lab bench.",c:[["Power Systems Analysis","471"],["Electric Machines and Power Fundamentals","370"],["Electric Circuits","210"],["Electric Circuits Lab","310L"]]},
+ {k:'embedded',t:"Embedded and digital",d:"From logic design in Verilog down to assembly, and microcontrollers driving real actuators.",c:[["Digital Systems Design","320"],["Computer Organization and Lab","321/321L"],["Electronics / Electronic Circuits","310/311"],["Computer Networks","350"]]}
+];
+document.getElementById('areas').innerHTML=areas.map(a=>`<div class="area">${svgArea[a.k]}<h3>${a.t}</h3><p>${a.d}</p><div class="n">Coursework</div><ul>${a.c.map(([n,c])=>`<li>${n}<span>EECE ${c}</span></li>`).join('')}</ul></div>`).join('');
+
+const steps=[
+ ["Measure","Ran experiments on the physical gantry and exported the motor and cart response from Simulink."],
+ ["Model","Fitted a transfer function to those measured runs, so the design started from how the hardware actually responds."],
+ ["Design","Designed controllers for cart position, for anti-sway, and for both together."],
+ ["Deploy and debug","Ran them on the hardware through Arduino and fixed what the model missed: friction, dead zone, saturation."]
+];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const art={
+ power:`<svg viewBox="0 0 400 120" aria-hidden="true"><g fill="none" stroke-width="2.5"><path d="M20 60 Q 45 15 70 60 T 120 60 T 170 60" stroke="${A}"/><path d="M20 60 Q 45 90 70 60 T 120 60 T 170 60" stroke="${W}" opacity=".6"/></g><g fill="none" stroke="${W}" stroke-width="2.5"><path d="M220 28c12 0 12 11 0 11c12 0 12 11 0 11c12 0 12 11 0 11c12 0 12 11 0 11c12 0 12 11 0 11"/><path d="M262 28c-12 0-12 11 0 11c-12 0-12 11 0 11c-12 0-12 11 0 11c-12 0-12 11 0 11c-12 0-12 11 0 11"/></g><path d="M239 22V90M243 22V90" stroke="${F}" stroke-width="2"/><rect x="300" y="38" width="70" height="44" rx="6" fill="none" stroke="${F}" stroke-width="2"/><path d="M310 68 L 322 52 L 334 64 L 346 46 L 360 60" fill="none" stroke="${A}" stroke-width="2"/></svg>`,
+ fpga:`<svg viewBox="0 0 400 120" aria-hidden="true"><rect x="40" y="18" width="70" height="84" rx="8" fill="#0d162b" stroke="${W}" stroke-width="2"/>${[['#e0533e',38],['#f2c14e',60],['#4cc38a',82]].map(([c,y],i)=>`<circle cx="75" cy="${y}" r="9" fill="${c}" opacity="${i==2?1:.35}"/>`).join('')}<path d="M110 60H170" stroke="${W}" stroke-width="2"/><rect x="170" y="26" width="90" height="68" rx="6" fill="${A}"/><text x="215" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">FPGA</text><g fill="none" stroke="${W}" stroke-width="2"><circle cx="320" cy="42" r="14"/><circle cx="350" cy="80" r="14"/><circle cx="295" cy="85" r="14"/><path d="M328 54 342 68M336 82H309M300 71l12-17"/></g><text x="320" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="${F}">R</text><text x="350" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="${F}">G</text><text x="295" y="89" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="${F}">Y</text></svg>`,
+ leap:`<svg viewBox="0 0 400 120" aria-hidden="true"><g font-family="ui-monospace,Menlo,monospace" font-size="12"><rect x="24" y="20" width="160" height="80" rx="8" fill="#0d162b" stroke="${W}" stroke-width="1.5"/><text x="36" y="44" fill="${W}">assign leap =</text><text x="36" y="62" fill="${F}">  y4 &amp; (~y100</text><text x="36" y="80" fill="${F}">       | y400);</text><path d="M192 60H222" stroke="${A}" stroke-width="2.5" marker-end="url(#ar2)"/><rect x="228" y="20" width="150" height="80" rx="8" fill="#0d162b" stroke="${A}" stroke-width="1.5"/><text x="240" y="44" fill="${A}">andi t0,a0,3</text><text x="240" y="62" fill="${F}">bnez t0,no</text><text x="240" y="80" fill="${F}">...</text></g><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${A}"/></marker></defs></svg>`,
+ snake:`<svg viewBox="0 0 400 120" aria-hidden="true"><g opacity=".15" stroke="${W}">${Array.from({length:9},(_,i)=>`<path d="M${30+i*20} 20V100"/>`).join('')}${Array.from({length:5},(_,i)=>`<path d="M30 ${20+i*20}H190"/>`).join('')}</g><path d="M50 90V50H110V30H150" fill="none" stroke="#4cc38a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 90H130V70" fill="none" stroke="${A}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="${W}" stroke-width="2"><circle cx="300" cy="30" r="13"/><circle cx="250" cy="90" r="13"/><circle cx="350" cy="90" r="13"/><path d="M293 41 257 79M307 41l36 38M263 90h74" stroke-dasharray="4 4"/></g></svg>`
+};
+const gantryArt=document.querySelector('svg.gantry').outerHTML.replace('class="gantry"','').replace(/id="(trolley|pend)"/g,'').replace(/id="(\w+)"/g,'id="f_$1"').replace(/url\(#(\w+)\)/g,'url(#f_$1)');
+const feat={t:"Anti-Sway Gantry Control",m:["EECE 460","Control","MATLAB/Simulink","Arduino"],b:["A motor-driven gantry cart carries a hanging load. The goal: reach a target position quickly without letting the load swing.","Identified a model of the motor and cart from experimental runs in MATLAB/Simulink, then designed controllers for position, anti-sway, and both combined.","Deployed the controllers on the physical setup through Arduino and dealt with the nonlinear effects the linear model leaves out: friction, dead zone and actuator saturation."]};
+const projects=[
+ {a:'power',t:"Power Systems and Machines Labs",m:["EECE 471","370","310L","Power"],b:["Used MATLAB and PSpice in power and circuits coursework.","Hands-on work with transformers, DC power supplies, oscilloscopes and function generators."]},
+ {a:'fpga',t:"FPGA Traffic-Light Controller",m:["EECE 321L","Embedded","Team"],b:["Built a traffic-light controller on an FPGA with my lab team.","Hands-on labs on RISC-V processor architecture and its components."]},
+ {a:'leap',t:"Leap-Year Logic: Verilog to RISC-V",m:["EECE 320","321","Digital"],b:["Team project: a leap-year calendar in Verilog with no arithmetic operators. I designed the leap-year detection logic and verified it in simulation, including edge cases.","Individual project: reimplemented the detector in RISC-V assembly, from hardware description down to machine level."]},
+ {a:'snake',t:"Multiplayer Snake Game",m:["EECE 350","Networks","Python"],b:["Multiplayer game in Python and pygame using both client–server and peer-to-peer communication; tested and integrated the modules."]}
+];
+const body=p=>`<div class="txt pj"><h3>${p.t}</h3><div class="meta">${p.m.map(x=>`<span>${x}</span>`).join('')}</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+document.getElementById('plist').innerHTML=`<div class="feat"><div class="art">${gantryArt}</div>${body(feat)}</div><div class="pgrid">${projects.map(p=>`<div class="pc">${art[p.a]}${body(p)}</div>`).join('')}</div>`;
+
+const svgG=document.querySelector('svg.gantry'),tr=document.getElementById('trolley'),pd=document.getElementById('pend'),tg=document.getElementById('tgt'),rd=document.getElementById('rd'),tog=document.getElementById('tog'),togl=document.getElementById('togl');
+const G=9.81,L=0.76,PX=150,K=[3.16,3.78,-9.21,-1.91],AMAX=3,DAMP=0.04,HOLD=5.5;
+let x=0,v=0,th=0,w=0,xr=0.9,anti=true,tHold=0,last=0,running=false,visible=true;
+const draw=()=>{const off=x*PX;tr.setAttribute('transform',`translate(${off.toFixed(2)} 0)`);pd.setAttribute('transform',`translate(${off.toFixed(2)} 0) rotate(${(th*57.2958).toFixed(2)} 253 118)`);tg.setAttribute('transform',`translate(${(xr*PX).toFixed(1)} 0)`);rd.textContent=`cart x = ${x.toFixed(2)} m  ·  swing θ = ${(th*57.2958).toFixed(1)}°`};
+const step=dt=>{let a=anti?-(K[0]*(x-xr)+K[1]*v+K[2]*th+K[3]*w):4*(xr-x)-3.2*v;a=Math.max(-AMAX,Math.min(AMAX,a));const al=-(G/L)*Math.sin(th)-(a/L)*Math.cos(th)-DAMP*w;v+=a*dt;x+=v*dt;w+=al*dt;th+=w*dt;x=Math.max(-1.05,Math.min(1.05,x))};
+const loop=t=>{if(!running)return;const el=Math.min(0.05,(t-(last||t))/1000);last=t;let n=Math.ceil(el/(1/240));for(let k=0;k<n;k++)step(el/n);tHold+=el;if(tHold>HOLD){tHold=0;xr=-xr}draw();requestAnimationFrame(loop)};
+const go=()=>{const ok=visible&&!document.hidden;if(ok&&!running){running=true;last=0;requestAnimationFrame(loop)}else if(!ok)running=false};
+tog.addEventListener('click',()=>{anti=!anti;tog.setAttribute('aria-pressed',anti);togl.textContent=anti?'Anti-sway control on':'Anti-sway control off';document.getElementById('hint').textContent=anti?'Controller uses cart position and the measured swing angle, so the load settles fast.':'Position control only: the cart still reaches the target, but the load keeps swinging.'});
+draw();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const simObs=new IntersectionObserver(es=>{visible=es[0].isIntersecting;go()});simObs.observe(svgG);document.addEventListener('visibilitychange',go)}else{document.getElementById('hint').textContent='Animation is paused because your device prefers reduced motion.';tog.disabled=true}
+
+const sk=[
+ {t:"Control",s:["MATLAB","Simulink","System identification","Feedback control design"]},
+ {t:"Power",s:["Power systems analysis","Electric machines","PSpice"]},
+ {t:"Embedded and digital",s:["Arduino","Verilog","FPGA","RISC-V assembly","Digital logic"]},
+ {t:"Programming and lab",s:["Python","C++","Oscilloscopes","Function generators","Power supplies","Transformers"]}
+];
+const navL=[...document.querySelectorAll('nav .nl a')];
+const navObs=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){navL.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-45% 0px -50% 0px'});
+['focus','how','projects','skills','contact'].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
+document.getElementById('sk').innerHTML=sk.map(g=>`<div><h3>${g.t}</h3><div class="chips">${g.s.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
